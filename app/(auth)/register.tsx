@@ -28,27 +28,27 @@ export default function RegisterScreen() {
         }
 
         if (!firstName.trim()) {
-            Alert.alert("Klaida", "Ä®veskite vardÄ…");
+            Alert.alert("Klaida", "Įveskite vardą");
             return;
         }
 
         if (!lastName.trim()) {
-            Alert.alert("Klaida", "Ä®veskite pavardÄ™");
+            Alert.alert("Klaida", "Įveskite pavardę");
             return;
         }
 
         if (!phoneNumber.trim()) {
-            Alert.alert("Klaida", "Ä®veskite telefono numerÄ¯");
+            Alert.alert("Klaida", "Įveskite savo telefono numerį");
             return;
         }
 
         if (!email.trim()) {
-            Alert.alert("Klaida", "Ä®veskite el. paÅ¡tÄ…");
+            Alert.alert("Klaida", "Įveskite savo el. pašto adresą");
             return;
         }
 
         if (password.length < 6) {
-            Alert.alert("Klaida", "SlaptaÅ¾odis per trumpas");
+            Alert.alert("Klaida", "Slaptažodis per trumpas");
             return;
         }
 
@@ -100,7 +100,7 @@ export default function RegisterScreen() {
             />
 
             <AppInput
-                placeholder="PavardÄ—"
+                placeholder="Pavardė"
                 autoCapitalize="none"
                 autoComplete="name"
                 value={lastName}
@@ -128,7 +128,7 @@ export default function RegisterScreen() {
             />
 
             <AppInput
-                placeholder="Slaptazodis"
+                placeholder="Slaptažodis"
                 secureTextEntry
                 value={password}
                 onChangeText={setPassword}

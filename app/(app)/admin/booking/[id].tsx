@@ -100,7 +100,7 @@ export default function BookingDetailsScreen() {
                     <SectionTitle>Kliento informacija</SectionTitle>
 
                     <InfoRow title="Vardas" value={booking.user.first_name} />
-                    <InfoRow title="El. paÅ¡tas" value={booking.user.email} />
+                    <InfoRow title="El. paštas" value={booking.user.email} />
                     <InfoRow title="Telefonas" value={booking.user.phone_number} />
                 </Card>
 
@@ -162,7 +162,7 @@ export default function BookingDetailsScreen() {
                     />
 
                     <DangerButton
-                        title="IÅ¡trinti rezervacija"
+                        title="Ištrinti rezervaciją"
                         onPress={async () => {
                             await removeBooking(booking.id);
                             router.back();
