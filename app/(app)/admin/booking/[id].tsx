@@ -20,12 +20,15 @@ import { Borders, Spacing, uiStyles } from "@/components/ui/tokens";
 import { Colors } from "@/constants/theme";
 import { useAdmin } from "@/hooks/use-admin";
 import { getBookingById } from "@/services/admin";
+import { Alert } from "react-native";
+import { useNotifications } from "@/hooks/use-notifications";
 
 export default function BookingDetailsScreen() {
     const { id } = useLocalSearchParams();
     const { changeBookingStatus, removeBooking, changeBookingDate } = useAdmin();
     const [booking, setBooking] = useState<any>(null);
     const [editedDate, setEditedDate] = useState("");
+    const { sendNotification } = useNotifications();
 
     useEffect(() => {
         async function loadBooking() {
@@ -159,6 +162,19 @@ export default function BookingDetailsScreen() {
                             });
                         }}
                         style={styles.actionButton}
+                    />
+
+                    <SecondaryButton
+                        title="Siusti pranesima"
+                        onPress={async () => {
+                            await sendNotification(
+                                booking.user.id,
+                                "Rezervacijos informacija",
+                                `Jūsų rezervacija paslaugai "${booking.service.title}" buvo atnaujinta.`
+                            );
+
+                            Alert.alert("Pranešimas išsiųstas");
+                        }}
                     />
 
                     <DangerButton
