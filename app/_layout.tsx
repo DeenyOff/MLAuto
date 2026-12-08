@@ -1,7 +1,7 @@
 import {
     DarkTheme,
     ThemeProvider,
-} from "@react-navigation/native";
+} from "expo-router/react-navigation";
 
 import { Stack } from "expo-router";
 
