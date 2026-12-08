@@ -49,7 +49,7 @@ export default function TabLayout() {
                         <Ionicons
                             name={"home"}
                             size={24}
-                            color={color}
+                            color={typeof color == "number" ? undefined : color ?? undefined}
                         />
                     ),
                 }}
@@ -69,7 +69,7 @@ export default function TabLayout() {
                         <Ionicons
                             name={"person"}
                             size={24}
-                            color={color}
+                            color={typeof color === 'number' ? undefined : color ?? undefined}
                         />
                     ),
                 }}
@@ -89,7 +89,7 @@ export default function TabLayout() {
                         <Ionicons
                             name={"settings"}
                             size={24}
-                            color={color}
+                            color={typeof color === 'number' ? undefined : color ?? undefined}
                         />
                     ),
                 }}
